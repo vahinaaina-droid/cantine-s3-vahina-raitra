@@ -37,7 +37,6 @@ class DisponibiliteModel
             $jour = $debut->format('Y-m-d');
 
             $couvertsReserves = $this->recupererReservation($jour);
-
             $total = $couvertsReserves + $couvertsDemandes;
 
             if($total > 120){

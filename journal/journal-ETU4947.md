@@ -12,8 +12,7 @@
 
 | Date | Tâche | Hash du commit | Jeux d'essai vérifiés (numéros) | Relecture croisée (qui a relu, remarque) |
 |---|---|---|---|---|
-| 2026-12-21 16:08 | T8 : réponses aux questions dans `NOTES.md`, vérification du dépôt en ligne | f09a7d6 | Les 43 cas | Dépôt vérifié en navigation privée avec Tahina |
-| 2026-12-18 | T3 : R3 et R4 : délai et disponibilité | | | |
+| 2026-12-18 16:30 | T3 | 93dbb92 | | |
 
 ## Difficultés rencontrées
 
