@@ -48,4 +48,68 @@ class DisponibiliteModel
 
         return true;
     }
+
+    public function menuExiste($menu){
+        $sql = "SELECT * FROM menus WHERE libelle = ?";
+        $menuRecu = $stmt->execute($menu);
+        if($menuRecu){
+            return true;
+        }
+        else{
+            return false;
+        }
+    }
+    
+    public function validationR1($client, $couvert, $menu){
+        $validation = false;
+        
+        $client = trim($client);
+        if(strlen($client) > 0 && strlen($client) < 51){
+            if($couvert > 0 && $couvert < 51){
+                if(menuExiste($menu)){
+                    $validation = true;
+                }
+            }
+        }
+        return $validation;
+    }
+    
+    public function verifierDates($dateDebut, $dateFin) {
+    
+        $verification = false;
+    
+        // Vérifier que les dates existent vraiment
+        $debut = DateTime::createFromFormat('!Y-m-d', $dateDebut);
+        $fin = DateTime::createFromFormat('!Y-m-d', $dateFin);
+    
+        $valideDebut = $debut !== false && $debut->format('Y-m-d') === $dateDebut;
+        $valideFin = $fin !== false && $fin->format('Y-m-d') === $dateFin;
+    
+        if (!$valideDebut || !$valideFin) {
+            $verification = true;
+        }
+    
+        if($verification){
+            $verifEcart = false;
+            // Vérifier que la date de fin n'est pas avant la date de début
+            $ecart = (int) $debut->diff($fin)->format('%r%a');
+            
+            if ($ecart < 0) {
+                $verifEcart = true;
+            }
+            
+            if($verifEcart){
+                // Vérifier que la durée ne dépasse pas 5 jours
+                if ($ecart + 1 > 5) {
+                    return true;
+                }
+            }
+        }
+    
+        return true;
+    }
+    
+    public function controllerVerification() {
+        
+    }
 }

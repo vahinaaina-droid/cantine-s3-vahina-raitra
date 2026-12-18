@@ -5,6 +5,8 @@ declare(strict_types=1);
 require __DIR__ . '/../vendor/autoload.php';
 
 use App\Database;
+use app\models\DisponibiliteModel;
+use app\models\DelaiModel;
 
 Flight::set('flight.views.path', __DIR__ . '/../views');
 
@@ -43,15 +45,16 @@ Flight::route('POST /reserver', function () {
     $verifR2 = false;
     $verifR3 = false;
     $verifR4 = false;
-    $message = '';
+    $message = 'Verifier que vous avez entrer les bonnes valeurs';
     // ... contrôles, enregistrement ...
     $model = new DisponibiliteModel($pdo);
+    $modelDelai = new DelaiModel($pdo);
     $verifR1 = $model->validationR1($client, $couvert, $menu);
     if($verifR1){
         $verifR2 = $model->verifierDates($premierJour, $dernierJour);
     }
     if($verifR2){
-        $verifR3 = $model->verifierDelai($dateDuJour, $premierJour);
+        $verifR3 = $modelDelai->verifierDelai($dateDuJour, $premierJour);
     }
     if($verifR3){
         $verifR4 = $model->verifierDisponibilite($couvert, $premierJour, $dernierJour);
