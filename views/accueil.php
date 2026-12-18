@@ -81,7 +81,7 @@ $dateJour = $dateJour ?? '2026-03-02';
             <input type="text" name="date_jour" value="<?= $e($dateJour) ?>">
         </label>
         <label>&nbsp;
-            <button type="submit">Réserver</button>
+            <button type="submit" >Réserver</button>
         </label>
     </form>
 
