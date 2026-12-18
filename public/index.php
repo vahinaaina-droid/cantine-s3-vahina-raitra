@@ -39,19 +39,37 @@ Flight::route('POST /reserver', function () {
 
     $montant = 0;
     $statut = 'confirmee';
+    $verifR1 = false;
+    $verifR2 = false;
+    $verifR3 = false;
+    $verifR4 = false;
+    $message = '';
     // ... contrôles, enregistrement ...
+    $model = new DisponibiliteModel($pdo);
+    $verifR1 = $model->validationR1($client, $couvert, $menu);
+    if($verifR1){
+        $verifR2 = $model->verifierDates($premierJour, $dernierJour);
+    }
+    if($verifR2){
+        $verifR3 = $model->verifierDelai($dateDuJour, $premierJour);
+    }
+    if($verifR3){
+        $verifR4 = $model->verifierDisponibilite($couvert, $premierJour, $dernierJour);
+    }
 
-    // 3. enregistrement 
-    $sql = "INSERT INTO reservations(client, menu, couverts, date_debut, date_fin, date_reservation, montant, statut)
+    if($verifR4){
+        // 3. enregistrement 
+        $sql = "INSERT INTO reservations(client, menu, couverts, date_debut, date_fin, date_reservation, montant, statut)
             VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
-
-    $stmt = $pdo->prepare($sql);
-    $stmt->execute([ $client, $menu, $couvert, $premierJour, $dernierJour, $dateDuJour, $montant, $statut]);
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute([ $client, $menu, $couvert, $premierJour, $dernierJour, $dateDuJour, $montant, $statut]);
+        $message = 'Réservation enregistrée avec succès.';
+    }
 
     Flight::render('accueil', [
         'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
         'menus' => $pdo->query('SELECT code, libelle, prix FROM menus ORDER BY prix')->fetchAll(),
-        'message' => 'Réservation enregistrée avec succès.',        // texte affiché en haut de page
+        'message' => $message,        // texte affiché en haut de page
         'type' => 'succes',       // 'succes' ou 'erreur'
         'saisie' => [],           // valeurs à remettre dans le formulaire
         'dateJour' => '2026-03-02',
