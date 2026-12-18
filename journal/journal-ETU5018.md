@@ -15,8 +15,8 @@ Une ligne par tâche (ou par correction importante).
 | Date | Tâche | Hash du commit | Jeux d'essai vérifiés (numéros) | Relecture croisée (qui a relu, remarque) |
 |---|---|---|---|---|
 | 2026-12-18 14:30 | Dépôt public créé, premier commit « Projet de départ » | ce505a3 | Page d'accueil affichée | Raitra a cloné le dépôt et lancé la page : elle voit la même liste de 10 réservations |
-| 2026-12-18 00:00 | T1 | | | |
-| 2026-12-18 00:00 | T1 | | | |
+| 2026-12-18 00:00 | T1 | Message affiche dans la page d'acceuil | 78909d3 | |
+| 2026-12-18 00:00 | T1 |  | | |
 
 ## Difficultés rencontrées
 
