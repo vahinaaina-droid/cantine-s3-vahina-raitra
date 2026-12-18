@@ -4,10 +4,10 @@
 
 | | Nom et prénom | Numéro d'étudiant | Identifiant GitHub ou GitLab |
 |---|---|---|---|
-| Étudiant A | | ETU | |
-| Étudiant B | | ETU | |
+| Étudiant A | AINA NIRINA Ny Antsa Vahina | ETU |5018|
+| Étudiant B | RAHAMISON Raitra Lahatriniavo| ETU | 4947|
 
-Adresse du dépôt public : 
+Adresse du dépôt public : https://github.com/vahinaaina-droid/cantine-s3-vahina-raitra
 
 ---
 

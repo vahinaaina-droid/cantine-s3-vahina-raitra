@@ -22,6 +22,8 @@ Flight::route('GET /', function () {
     ]);
 });
 
+
+
 // Vos routes sont à ajouter ici, avant Flight::start() (voir ENONCE.md).
 Flight::route('POST /reserver', function () {
     $pdo = Database::connexion();
